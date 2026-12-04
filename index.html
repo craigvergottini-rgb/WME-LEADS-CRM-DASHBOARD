@@ -45,6 +45,53 @@
         </div>
     </div>
 
+    <!-- SLIDE-OVER CLIENT NOTES DRAWER (SKY-NAMO STYLE ACTIVITY LOG) -->
+    <div id="notes-drawer-backdrop" onclick="closeNotesDrawer()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-[1px] z-[110] hidden transition-opacity"></div>
+    <aside id="notes-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl border-l border-slate-200 z-[120] transform translate-x-full transition-transform duration-200 flex flex-col">
+        <div class="p-4 bg-slate-900 text-white flex items-start justify-between gap-3 border-b border-slate-800">
+            <div>
+                <div class="flex items-center gap-2 text-sky-400 text-xs font-semibold uppercase tracking-wider">
+                    <i data-lucide="notebook-pen" class="w-4 h-4"></i> Client Activity & Meeting Notes
+                </div>
+                <h3 id="notes-drawer-company" class="text-base font-bold text-white mt-0.5">Company Name</h3>
+                <p id="notes-drawer-contact" class="text-xs text-slate-300">Contact • Phone</p>
+            </div>
+            <button onclick="closeNotesDrawer()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <form onsubmit="saveClientNote(event)" class="p-4 bg-slate-50 border-b border-slate-200 space-y-3">
+            <input type="hidden" id="notes-lead-key">
+            <div class="grid grid-cols-2 gap-2">
+                <div>
+                    <label class="block text-[11px] font-semibold text-slate-700 mb-1">Interaction Type</label>
+                    <select id="note-type" class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-white">
+                        <option value="Meeting">Meeting</option>
+                        <option value="Call">Call</option>
+                        <option value="Site Visit">Site Visit</option>
+                        <option value="Email">Email</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-semibold text-slate-700 mb-1">Next Follow-Up (Optional)</label>
+                    <input type="date" id="note-followup" class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-white">
+                </div>
+            </div>
+            <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Meeting / Contact Note *</label>
+                <textarea id="note-text" rows="3" required class="w-full text-xs border border-slate-300 rounded-lg p-2.5 bg-white" placeholder="Capture key takeaways, flow rates, decision-makers, or next steps while in the meeting or right after..."></textarea>
+            </div>
+            <div class="flex justify-end">
+                <button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold py-2 px-4 rounded-lg flex items-center gap-1.5 shadow-sm transition">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i> Save Note
+                </button>
+            </div>
+        </form>
+
+        <div id="notes-history-list" class="flex-1 overflow-y-auto p-4 space-y-3 bg-white"></div>
+    </aside>
+
     <!-- EDIT CONTACT MODAL -->
     <div id="edit-contact-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[100] hidden flex items-center justify-center p-4">
         <div class="bg-white p-6 rounded-2xl shadow-2xl max-w-md w-full border border-slate-200">
@@ -71,7 +118,7 @@
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Category *</label>
                         <select id="edit-category" class="w-full text-sm border border-slate-300 rounded-lg p-2.5">
                             <option value="Greywater">Greywater</option>
-                            <option value="Mining">Mining & Chrome</option>
+                            <option value="Mining">Mining</option>
                             <option value="Borehole">Borehole</option>
                             <option value="Ground / Surface Water">Ground / Surface Water</option>
                         </select>
@@ -157,7 +204,7 @@
                         <label class="block font-semibold text-slate-700 mb-1">Treatment Category *</label>
                         <select id="man-category" class="w-full text-sm border border-slate-300 rounded-lg p-2.5">
                             <option value="Greywater" selected>Greywater</option>
-                            <option value="Mining">Mining & Chrome</option>
+                            <option value="Mining">Mining</option>
                             <option value="Borehole">Borehole</option>
                             <option value="Ground / Surface Water">Ground / Surface Water</option>
                         </select>
@@ -400,9 +447,9 @@
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Minimum Volume Target</label>
                         <select id="gen-volume" class="w-full text-sm border border-slate-300 rounded-lg p-2.5">
-                            <option value="Small">Small (less than 20 m³/day)</option>
+                            <option value="Small">Small (&lt; 20 m³/day)</option>
                             <option value="Medium">Medium (20 - 200 m³/day)</option>
-                            <option value="Large">Large (greater than 200 m³/day)</option>
+                            <option value="Large">Large (&gt; 200 m³/day)</option>
                         </select>
                     </div>
                     <div class="flex items-end">
@@ -440,7 +487,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Contact Person Name & Title *</label>
-                            <input type="text" id="form-contact" required class="w-full text-sm border border-slate-300 rounded-lg p-2.5" placeholder="e.g. Petrus Swanepoel Infrastructure Manager">
+                            <input type="text" id="form-contact" required class="w-full text-sm border border-slate-300 rounded-lg p-2.5" placeholder="e.g. Petrus Swanepoel infrastructure Manager">
                         </div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -458,8 +505,8 @@
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Treatment Category *</label>
                             <select id="form-category" required class="w-full text-sm border border-slate-300 rounded-lg p-2.5">
                                 <option value="Greywater">Greywater (Commercial / Residential)</option>
-                                <option value="Mining">Mining & Chrome Washplants</option>
-                                <option value="Borehole">Borehole Purification</option>
+                                <option value="Mining">Mining</option>
+                                <option value="Borehole">Borehole</option>
                                 <option value="Ground / Surface Water">Ground / Surface Water</option>
                             </select>
                         </div>
@@ -470,9 +517,9 @@
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Urgency / Timeline</label>
                             <select id="form-urgency" class="w-full text-sm border border-slate-300 rounded-lg p-2.5">
-                                <option value="Immediate (less than 1 month)">Immediate (less than 1 month)</option>
+                                <option value="Immediate (< 1 month)">Immediate (&lt; 1 month)</option>
                                 <option value="1-3 Months">1-3 Months</option>
-                                <option value="Planning Phase (more than 3 months)">Planning Phase (more than 3 months)</option>
+                                <option value="Planning Phase (> 3 months)">Planning Phase (&gt; 3 months)</option>
                             </select>
                         </div>
                     </div>
@@ -502,14 +549,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Primary Water Quality Concern</label>
-                        <select id="form-issue" class="w-full text-sm border border-slate-300 rounded-lg p-2.5">
-                            <option value="High Municipal Tariffs & Water Shedding">High Municipal Tariffs & Water Shedding</option>
-                            <option value="Greywater Reuse & Estate Irrigation">Greywater Reuse & Estate Irrigation</option>
-                            <option value="Thickener Overflow & Process Water Clarification">Thickener Overflow & Process Water Clarification</option>
-                            <option value="Slimes Dam Decant & Ultrafine Chromite Fines">Slimes Dam Decant & Ultrafine Chromite Fines</option>
-                            <option value="Acid Mine Drainage & High Sulphates">Acid Mine Drainage & High Sulphates</option>
-                            <option value="Surface Water River Intake Turbidity & Algae">Surface Water River Intake Turbidity & Algae</option>
-                        </select>
+                        <input type="text" id="form-issue" value="High Municipal Tariffs & Water Shedding" class="w-full text-sm border border-slate-300 rounded-lg p-2.5">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Notes / Technical Parameters</label>
@@ -535,7 +575,7 @@
                             <option value="All">All Categories</option>
                             <option value="Greywater">Greywater</option>
                             <option value="Borehole">Borehole</option>
-                            <option value="Mining">Mining & Chrome</option>
+                            <option value="Mining">Mining</option>
                             <option value="Ground / Surface Water">Ground / Surface Water</option>
                         </select>
                     </div>
@@ -727,7 +767,7 @@
                             <h3>6. SA Regulatory Framework: SANS 241 & DWS Licensing</h3>
                         </div>
                         <div class="text-xs space-y-2 text-slate-700">
-                            <p><strong>SANS 241 Standard:</strong> Zero E. coli / 100ml, Nitrate less than 11 mg/L, Iron less than 0.3 mg/L, TDS less than 1200 mg/L.</p>
+                            <p><strong>SANS 241 Standard:</strong> Zero E. coli / 100ml, Nitrate &lt; 11 mg/L, Iron &lt; 0.3 mg/L, TDS &lt; 1200 mg/L.</p>
                             <p><strong>DWS WULA License:</strong> Required under National Water Act for commercial borehole abstraction and industrial discharge.</p>
                         </div>
                     </div>
@@ -741,7 +781,7 @@
     <!-- FIREBASE & APP SCRIPT -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getDatabase, ref, set, onValue, push, remove, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+        import { getDatabase, ref, set, onValue, push, remove, update, get } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
         const firebaseConfig = {
@@ -755,6 +795,44 @@
             measurementId: "G-1FNGJS260V"
         };
 
+        const INITIAL_CSV_LEADS = [
+            { id: 1001, company: "Balwin Properties (Balwin Green Living)", contact: "Matthew managing director", phone: "+27 (0)11 450 2818", email: "", category: "Greywater", volume: 1200, value: 7800000, score: 90, primaryIssue: "Greywater Reuse & Estate Irrigation", issue: "Greywater Reuse & Estate Irrigation", stage: "Qualified Lead", qualification: "E mail sent - follow up", processStatus: "Pending", notes: "", notesHistory: [] },
+            { id: 1002, company: "Mediclinic head office", contact: "Petrus Swanepoel infrastructure Manager", phone: "021 809 6500", email: "", category: "Greywater", volume: 450, value: 3250000, score: 80, primaryIssue: "High Municipal Tariffs & Water Shedding", issue: "High Municipal Tariffs & Water Shedding", stage: "Qualified Lead", qualification: "E mail sent - follow up", processStatus: "Pending", notes: "", notesHistory: [] },
+            { id: 1003, company: "Tharisa Minerals", contact: "Environmental manager", phone: "+27 (0)11 996 3500", email: "", category: "Mining", volume: 3200, value: 11200000, score: 90, primaryIssue: "Thickener Overflow & Process Water Clarification", issue: "Thickener Overflow & Process Water Clarification", stage: "New", qualification: "New lead", processStatus: "In process", notes: "", notesHistory: [] },
+            { id: 1004, company: "Samancor Chrome (Tubatse Works)", contact: "General Manager & Processing Operations Lead", phone: "+27 (0)11 245 1000", email: "", category: "Mining", volume: 4500, value: 15500000, score: 90, primaryIssue: "Slimes Dam Decant & Ultrafine Chromite Fines", issue: "Slimes Dam Decant & Ultrafine Chromite Fines", stage: "New", qualification: "New lead", processStatus: "In process", notes: "", notesHistory: [] },
+            { id: 1005, company: "Glencore Ferrochrome (Eastern Complex)", contact: "Metallurgical Manager & Water Infrastructure Director", phone: "+27 (0)13 235 7000", email: "", category: "Mining", volume: 5000, value: 18000000, score: 90, primaryIssue: "Acid Mine Drainage & High Sulphates", issue: "Acid Mine Drainage & High Sulphates", stage: "New", qualification: "New lead", processStatus: "In process", notes: "", notesHistory: [] },
+            { id: 1006, company: "Hernic Ferrochrome (Brits Washplant)", contact: "Senior Plant Metallurgist & GCC Engineer", phone: "+27 (0)12 252 8000", email: "", category: "Mining", volume: 2800, value: 9500000, score: 90, primaryIssue: "Thickener Overflow & Process Water Clarification", issue: "Thickener Overflow & Process Water Clarification", stage: "New", qualification: "New lead", processStatus: "In process", notes: "", notesHistory: [] },
+            { id: 1007, company: "Jubilee Metals Group (Dilokong Chrome)", contact: "Head of Tailings Retreatment & Operations", phone: "+27 (0)11 268 6555", email: "", category: "Mining", volume: 3800, value: 13200000, score: 90, primaryIssue: "Slimes Dam Decant & Ultrafine Chromite Fines", issue: "Slimes Dam Decant & Ultrafine Chromite Fines", stage: "New", qualification: "New lead", processStatus: "In process", notes: "", notesHistory: [] },
+            { id: 1008, company: "Sibanye-Stillwater (Westonaria Ops)", contact: "Dr. Richard Stewart (CEO) / Operational Technical Lead", phone: "+27 (0)11 278 9600", email: "", category: "Mining", volume: 3500, value: 12500000, score: 90, primaryIssue: "Acid Mine Drainage & High Sulphates", issue: "Acid Mine Drainage & High Sulphates", stage: "New", qualification: "New lead", processStatus: "In process", notes: "", notesHistory: [] },
+            { id: 1009, company: "Netcare Head office", contact: "Andre Nortje sustainability manager", phone: "084 200 0773", email: "", category: "Greywater", volume: 450, value: 2800000, score: 80, primaryIssue: "Greywater Reuse & Estate Irrigation", issue: "Greywater Reuse & Estate Irrigation", stage: "Qualified Lead", qualification: "E mail sent - follow up", processStatus: "Pending", notes: "", notesHistory: [] },
+            { id: 1010, company: "Mall of Africa (Attacq Ltd)", contact: "Jackie van Niekerk (CEO) / Precinct Facilities Manager", phone: "+27 (0)10 596 1470", email: "", category: "Greywater", volume: 850, value: 4200000, score: 80, primaryIssue: "High Municipal Tariffs & Water Shedding", issue: "High Municipal Tariffs & Water Shedding", stage: "New", qualification: "New lead", processStatus: "In process", notes: "", notesHistory: [] },
+            { id: 1011, company: "Montecasino Complex (Tsogo Sun)", contact: "Technical Infrastructure electrical", phone: "+27 (0)11 510 7000", email: "", category: "Greywater", volume: 650, value: 3900000, score: 80, primaryIssue: "High Municipal Tariffs & Water Shedding", issue: "High Municipal Tariffs & Water Shedding", stage: "Qualified Lead", qualification: "E mail sent - follow up", processStatus: "Pending", notes: "", notesHistory: [] },
+            { id: 1012, company: "Rand Water (Vaal Intake Operations)", contact: "Sipho Mosai (CEO) / Bulk Water Operations Director", phone: "+27 (0)11 682 0911", email: "", category: "Ground / Surface Water", volume: 15000, value: 45000000, score: 90, primaryIssue: "Surface Water River Intake Turbidity & Algae", issue: "Surface Water River Intake Turbidity & Algae", stage: "New", qualification: "New lead", processStatus: "In process", notes: "", notesHistory: [] },
+            { id: 1013, company: "Heineken SA (Sedibeng Brewery)", contact: "Brewery Supply Chain Director & Plant Utilities Manager", phone: "+27 (0)86 044 8377", email: "", category: "Borehole", volume: 950, value: 6200000, score: 80, primaryIssue: "High Municipal Tariffs & Water Shedding", issue: "High Municipal Tariffs & Water Shedding", stage: "New", qualification: "New lead", processStatus: "In process", notes: "", notesHistory: [] },
+            { id: 1014, company: "Broll Property Group (EWS Division)", contact: "Martin Hoffman Facilities & Utilities Management Lead", phone: "+27 84 756 2977", email: "", category: "Greywater", volume: 550, value: 18000000, score: 90, primaryIssue: "High Municipal Tariffs & Water Shedding", issue: "High Municipal Tariffs & Water Shedding", stage: "Qualified Lead", qualification: "In contract (revisit 1 year)", processStatus: "On hold", notes: "", notesHistory: [] },
+            { id: 1015, company: "Broll Property Tier 2: Regional Precinct Rollout", contact: "Martin Hoffman", phone: "+27 84 756 2977", email: "", category: "Greywater", volume: 450, value: 2500000, score: 80, primaryIssue: "5 to 10 Commercial/Retail Properties within Gauteng / Sandton Hub (Full chemical treatment, filtration, and water quality monitoring)", issue: "5 to 10 Commercial/Retail Properties within Gauteng / Sandton Hub (Full chemical treatment, filtration, and water quality monitoring)", stage: "Send CP - Set meeting", qualification: "In contract (revisit 1 year)", processStatus: "On hold", notes: "", notesHistory: [] },
+            { id: 1016, company: "Broll Property Tier 1: Pilot / Single Key Asset", contact: "Martin Hoffman", phone: "+27 84 756 2977", email: "", category: "Greywater", volume: 450, value: 400000, score: 80, primaryIssue: "1 Major Shopping Centre or Flagship Commercial Tower (e.g., HVAC cooling water treatment, legionella control, automated chemical dosing)", issue: "1 Major Shopping Centre or Flagship Commercial Tower (e.g., HVAC cooling water treatment, legionella control, automated chemical dosing)", stage: "Send CP - Set meeting", qualification: "In contract (revisit 1 year)", processStatus: "On hold", notes: "", notesHistory: [] },
+            { id: 1017, company: "Huckleberry trading", contact: "Sylvester", phone: "0762228249", email: "", category: "Mining", volume: 1, value: 5400000, score: 80, primaryIssue: "Coal mining", issue: "Coal mining", stage: "Qualified Lead", qualification: "E mail sent - follow up", processStatus: "Pending", notes: "", notesHistory: [] },
+            { id: 1018, company: "Karan beef balfour", contact: "Benni", phone: "011 995 5000", email: "", category: "Ground / Surface Water", volume: 1, value: 12000, score: 65, primaryIssue: "Feed water solutions", issue: "Feed water solutions", stage: "Qualified Lead", qualification: "E mail sent - follow up", processStatus: "Pending", notes: "", notesHistory: [] },
+            { id: 1019, company: "RCL FOODS", contact: "Dianna", phone: "0119742000", email: "", category: "Greywater", volume: 1, value: 12000, score: 65, primaryIssue: "Tba", issue: "Tba", stage: "Initial Contact", qualification: "E mail sent - follow up", processStatus: "Pending", notes: "", notesHistory: [] },
+            { id: 1020, company: "Douglasdale Dairy", contact: "Craig Turnbull", phone: "011 706 6030", email: "", category: "Greywater", volume: 1, value: 12000, score: 65, primaryIssue: "dding", issue: "dding", stage: "Qualified Lead", qualification: "Meeting set", processStatus: "In process", notes: "", notesHistory: [] },
+            { id: 1021, company: "ALZU FEEDS", contact: "Gustav", phone: "0833383340", email: "", category: "Ground / Surface Water", volume: 1, value: 12000, score: 65, primaryIssue: "Possible boiler assistance", issue: "Possible boiler assistance", stage: "Qualified Lead", qualification: "Meeting set", processStatus: "In process", notes: "", notesHistory: [] },
+            { id: 1022, company: "Signal Hill Products (devils peak, strogbow, Bavaria etc)", contact: "Brewery manager cpt JC - Brewery manager JHB", phone: "021 203 2490 - 084 438 3439", email: "", category: "Ground / Surface Water", volume: 1, value: 12000, score: 65, primaryIssue: "Water treatment for operations", issue: "Water treatment for operations", stage: "Initial Contact", qualification: "In contract (revisit 1 year)", processStatus: "On hold", notes: "", notesHistory: [] },
+            { id: 1023, company: "Copperleaf golf estate", contact: "Joshua/anton Facilities manager/sustainability manager", phone: "012 668 8900/0847948643", email: "", category: "Greywater", volume: 1, value: 12000, score: 65, primaryIssue: "Greywater Reuse & Estate Irrigation", issue: "Greywater Reuse & Estate Irrigation", stage: "Qualified Lead", qualification: "Meeting set", processStatus: "Pending", notes: "", notesHistory: [] },
+            { id: 1024, company: "Springmeadow Dairy", contact: "Hendrik", phone: "087 551 3600", email: "", category: "Greywater", volume: 1, value: 12000, score: 65, primaryIssue: "TBA", issue: "TBA", stage: "Send CP - Set meeting", qualification: "In contract (revisit 1 year)", processStatus: "On hold", notes: "", notesHistory: [] },
+            { id: 1025, company: "Rossgrow", contact: "Danie Vd Merwe Maintenance manager", phone: "013 665 1999", email: "", category: "Greywater", volume: 1, value: 12000, score: 65, primaryIssue: "TBA", issue: "TBA", stage: "Send CP - Set meeting", qualification: "In contract (revisit 1 year)", processStatus: "On hold", notes: "", notesHistory: [] },
+            { id: 1026, company: "Sondela Eggs", contact: "Tom", phone: "081 274 7239", email: "", category: "Greywater", volume: 1, value: 12000, score: 65, primaryIssue: "TBA", issue: "TBA", stage: "Qualified Lead", qualification: "In contract (revisit 1 year)", processStatus: "On hold", notes: "", notesHistory: [] },
+            { id: 1027, company: "KWT Beverages", contact: "Vanessa - Nicole", phone: "010 447 8900 - 082 836 3813", email: "", category: "Borehole", volume: 1, value: 12000, score: 65, primaryIssue: "Treatment in day to day operations", issue: "Treatment in day to day operations", stage: "Qualified Lead", qualification: "E mail sent - follow up", processStatus: "Pending", notes: "", notesHistory: [] },
+            { id: 1028, company: "Morgan Beef Springs", contact: "ferdi lemmer - Abattoir maintenance", phone: "0764956041", email: "", category: "Ground / Surface Water", volume: 1, value: 12000, score: 65, primaryIssue: "Treatment in day to day operations", issue: "Treatment in day to day operations", stage: "Qualified Lead", qualification: "Meeting set", processStatus: "In process", notes: "", notesHistory: [] },
+            { id: 1029, company: "Sun City", contact: "Sustainability dept - Sustainability manager", phone: "014 557 3495", email: "", category: "Ground / Surface Water", volume: 1, value: 12000, score: 65, primaryIssue: "Treatment in day to day operations", issue: "Treatment in day to day operations", stage: "New", qualification: "New lead", processStatus: "In process", notes: "", notesHistory: [] },
+            { id: 1030, company: "Willow Valley Dairy Farm", contact: "Timothy - Director", phone: "083 653 6332", email: "", category: "Ground / Surface Water", volume: 1, value: 12000, score: 65, primaryIssue: "High Municipal Tariffs & Water Shedding", issue: "High Municipal Tariffs & Water Shedding", stage: "Send CP - Set meeting", qualification: "New lead", processStatus: "In process", notes: "", notesHistory: [] },
+            { id: 1031, company: "Dainfern Golf Estate", contact: "Thabo - Facilities Manager", phone: "011 875 0401", email: "", category: "Greywater", volume: 1, value: 12000, score: 65, primaryIssue: "Surface Water River Intake Turbidity & Algae", issue: "Surface Water River Intake Turbidity & Algae", stage: "Qualified Lead", qualification: "Meeting set", processStatus: "In process", notes: "", notesHistory: [] },
+            { id: 1032, company: "GOLDPLAT", contact: "Thokozani", phone: "011 749 6300", email: "", category: "Mining", volume: 1, value: 12000, score: 65, primaryIssue: "tba", issue: "tba", stage: "Send CP - Set meeting", qualification: "E mail sent - follow up", processStatus: "Pending", notes: "", notesHistory: [] },
+            { id: 1033, company: "Irene Golf Club", contact: "JP - Greenkeeper", phone: "0827538314", email: "", category: "Ground / Surface Water", volume: 1, value: 12000, score: 65, primaryIssue: "Surface Water River Intake Turbidity & Algae", issue: "Surface Water River Intake Turbidity & Algae", stage: "Initial Contact", qualification: "Meeting set", processStatus: "In process", notes: "", notesHistory: [] },
+            { id: 1034, company: "SCAW METALS", contact: "Tammy Wilken head buyer", phone: "071 516 9122", email: "", category: "Ground / Surface Water", volume: 1, value: 12000, score: 65, primaryIssue: "wate treatment needed for cooling", issue: "wate treatment needed for cooling", stage: "Initial Contact", qualification: "Meeting set", processStatus: "In process", notes: "", notesHistory: [] },
+            { id: 1035, company: "The Country Club Johannesburg", contact: "Jose", phone: "073 277 1375", email: "", category: "Ground / Surface Water", volume: 1, value: 12000, score: 65, primaryIssue: "High Municipal Tariffs & Water Shedding", issue: "High Municipal Tariffs & Water Shedding", stage: "Qualified Lead", qualification: "Meeting set", processStatus: "In process", notes: "", notesHistory: [] }
+        ];
+
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
         const auth = getAuth(app);
@@ -765,6 +843,7 @@
         let kbEntries = [];
         let categoryChart, pipelineChart;
         let listenersAttached = false;
+        let activeNotesLeadKey = null;
 
         window.handleLogin = function(e) {
             e.preventDefault();
@@ -789,9 +868,21 @@
             signOut(auth);
         };
 
+        async function seedIfEmpty() {
+            const snap = await get(leadsRef);
+            if (!snap.exists() || !snap.val()) {
+                for (const item of INITIAL_CSV_LEADS) {
+                    const newRef = push(leadsRef);
+                    await set(newRef, item);
+                }
+            }
+        }
+
         function attachDatabaseListeners() {
             if (listenersAttached) return;
             listenersAttached = true;
+
+            seedIfEmpty().catch(() => {});
 
             onValue(leadsRef, (snapshot) => {
                 const data = snapshot.val();
@@ -804,7 +895,10 @@
                 document.getElementById('sync-status').className = `text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 px-2 py-0.5 rounded-full font-medium`;
                 updateDashboardMetrics();
                 renderLeadsTable();
-            }, (error) => {
+                if (activeNotesLeadKey) {
+                    renderNotesDrawerContent(activeNotesLeadKey);
+                }
+            }, () => {
                 document.getElementById('sync-status').innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400"></span> Sync Error`;
             });
 
@@ -823,6 +917,106 @@
                 document.getElementById('auth-overlay').classList.remove('hidden');
             }
         });
+
+        window.openNotesDrawer = function(key) {
+            const lead = leads.find(l => (l.firebaseKey === key || l.id == key));
+            if (!lead) return;
+            activeNotesLeadKey = lead.firebaseKey || String(lead.id);
+            document.getElementById('notes-lead-key').value = activeNotesLeadKey;
+            document.getElementById('notes-drawer-company').innerText = lead.company || 'Unnamed Lead';
+            document.getElementById('notes-drawer-contact').innerText = `${lead.contact || 'No contact'} • ${lead.phone || 'No phone'}`;
+            document.getElementById('note-text').value = '';
+            document.getElementById('note-followup').value = '';
+            renderNotesDrawerContent(activeNotesLeadKey);
+
+            document.getElementById('notes-drawer-backdrop').classList.remove('hidden');
+            document.getElementById('notes-drawer').classList.remove('translate-x-full');
+            lucide.createIcons();
+        };
+
+        window.closeNotesDrawer = function() {
+            activeNotesLeadKey = null;
+            document.getElementById('notes-drawer').classList.add('translate-x-full');
+            document.getElementById('notes-drawer-backdrop').classList.add('hidden');
+        };
+
+        function getNormalizedNotes(lead) {
+            if (!lead || !lead.notesHistory) return [];
+            const raw = lead.notesHistory;
+            const list = Array.isArray(raw)
+                ? raw.map((item, idx) => ({ ...(item || {}), noteId: item?.noteId || String(idx) }))
+                : Object.entries(raw).map(([noteId, item]) => ({ ...(item || {}), noteId }));
+            return list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        }
+
+        function renderNotesDrawerContent(key) {
+            const lead = leads.find(l => (l.firebaseKey === key || String(l.id) === String(key)));
+            const container = document.getElementById('notes-history-list');
+            if (!lead || !container) return;
+
+            const notes = getNormalizedNotes(lead);
+            const legacyNote = lead.notes ? `<div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-slate-800"><div class="font-semibold text-amber-900 mb-1">Initial / Legacy Note</div><p class="whitespace-pre-wrap">${escapeHtml(lead.notes)}</p></div>` : '';
+
+            if (notes.length === 0 && !legacyNote) {
+                container.innerHTML = `<div class="text-center py-10 text-xs text-slate-400">No meeting or call notes logged yet. Add your first note above.</div>`;
+                return;
+            }
+
+            const notesHtml = notes.map(n => `
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-sky-800">${escapeHtml(n.type || 'Meeting')}</span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] text-slate-500">${escapeHtml(n.createdAtLabel || '')}</span>
+                            <button onclick="deleteClientNote('${lead.firebaseKey}', '${n.noteId}')" class="text-slate-400 hover:text-rose-600" title="Delete note">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-800 whitespace-pre-wrap leading-relaxed">${escapeHtml(n.text || '')}</p>
+                    ${n.followUpDate ? `<div class="text-[11px] text-amber-700 font-medium pt-0.5">Follow-up: ${escapeHtml(n.followUpDate)}</div>` : ''}
+                </div>
+            `).join('');
+
+            container.innerHTML = legacyNote + notesHtml;
+            lucide.createIcons();
+        }
+
+        window.saveClientNote = function(e) {
+            e.preventDefault();
+            const key = document.getElementById('notes-lead-key').value;
+            const text = document.getElementById('note-text').value.trim();
+            const type = document.getElementById('note-type').value;
+            const followUpDate = document.getElementById('note-followup').value;
+            if (!text) return;
+
+            const lead = leads.find(l => (l.firebaseKey === key || String(l.id) === String(key)));
+            if (!lead || !lead.firebaseKey) return;
+
+            const now = new Date();
+            const entry = {
+                type,
+                text,
+                followUpDate,
+                timestamp: now.getTime(),
+                createdAtLabel: now.toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }),
+                author: auth.currentUser?.email || 'CRM User'
+            };
+
+            const historyRef = push(ref(db, `leads/${lead.firebaseKey}/notesHistory`));
+            set(historyRef, entry).then(() => {
+                document.getElementById('note-text').value = '';
+                document.getElementById('note-followup').value = '';
+                renderNotesDrawerContent(lead.firebaseKey);
+            });
+        };
+
+        window.deleteClientNote = function(leadKey, noteId) {
+            if (!leadKey || !noteId) return;
+            if (confirm("Delete this note entry?")) {
+                remove(ref(db, `leads/${leadKey}/notesHistory/${noteId}`));
+            }
+        };
 
         window.switchTab = function(tabId) {
             ['dashboard', 'generator', 'add-lead', 'leads-list', 'roi-calc', 'knowledge'].forEach(t => {
@@ -848,7 +1042,9 @@
                 qualification: document.getElementById('form-qualification').value,
                 processStatus: document.getElementById('form-process-status').value,
                 issue: document.getElementById('form-issue').value,
+                primaryIssue: document.getElementById('form-issue').value,
                 notes: document.getElementById('form-notes').value,
+                notesHistory: [],
                 value: vol * 12000,
                 score: 85,
                 stage: 'New'
@@ -870,50 +1066,40 @@
             const catFilter = filterCat.value;
 
             const filtered = leads.filter(l => {
-                const matchesSearch = l.company.toLowerCase().includes(search) || 
-                                      l.contact.toLowerCase().includes(search) ||
-                                      (l.issue && l.issue.toLowerCase().includes(search));
+                const issueStr = l.issue || l.primaryIssue || '';
+                const matchesSearch = (l.company || '').toLowerCase().includes(search) || 
+                                      (l.contact || '').toLowerCase().includes(search) ||
+                                      issueStr.toLowerCase().includes(search);
                 const matchesCat = catFilter === 'All' || l.category === catFilter;
                 return matchesSearch && matchesCat;
             });
-
-            const issueOptions = [
-                "High Municipal Tariffs & Water Shedding",
-                "Greywater Reuse & Estate Irrigation",
-                "Thickener Overflow & Process Water Clarification",
-                "Slimes Dam Decant & Ultrafine Chromite Fines",
-                "Acid Mine Drainage & High Sulphates",
-                "Surface Water River Intake Turbidity & Algae"
-            ];
 
             tbody.innerHTML = filtered.map(l => {
                 const qual = l.qualification || 'New lead';
                 const proc = l.processStatus || 'In process';
                 const stageVal = l.stage || 'New';
-                const issueText = l.issue || 'High Municipal Tariffs & Water Shedding';
+                const issueText = l.issue || l.primaryIssue || 'High Municipal Tariffs & Water Shedding';
                 const key = l.firebaseKey || l.id;
+                const noteCount = getNormalizedNotes(l).length + (l.notes ? 1 : 0);
+
                 return `
                 <tr class="hover:bg-slate-50 border-b border-slate-200">
                     <td class="p-3">
-                        <div class="font-bold text-slate-900">${l.company}</div>
-                        <div class="text-xs text-slate-500">${l.contact} • ${l.phone}</div>
-                        <div class="text-[11px] text-sky-600">${l.email}</div>
+                        <div class="font-bold text-slate-900">${escapeHtml(l.company)}</div>
+                        <div class="text-xs text-slate-500">${escapeHtml(l.contact)} • ${escapeHtml(l.phone)}</div>
+                        ${l.email ? `<div class="text-[11px] text-sky-600">${escapeHtml(l.email)}</div>` : ''}
                     </td>
                     <td class="p-3">
                         <span class="px-2 py-1 rounded-full text-xs font-semibold ${
                             l.category === 'Greywater' ? 'bg-teal-100 text-teal-800' :
                             l.category === 'Borehole' ? 'bg-indigo-100 text-indigo-800' : 
                             l.category === 'Mining' ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-800'
-                        }">${l.category}</span>
+                        }">${escapeHtml(l.category)}</span>
                     </td>
-                    <td class="p-3 font-medium">${l.volume} m³/day</td>
-                    <td class="p-3 font-bold text-slate-800">R${(l.value || 0).toLocaleString()}</td>
-                    <td class="p-3 font-bold ${l.score >= 80 ? 'text-amber-600' : 'text-slate-600'}">${l.score}/100</td>
-                    <td class="p-3">
-                        <select onchange="updateIssue('${key}', this.value)" class="text-xs border border-slate-300 rounded p-1.5 bg-white font-medium text-slate-800 max-w-[200px] truncate">
-                            ${issueOptions.map(opt => `<option value="${opt}" ${issueText === opt ? 'selected' : ''}>${opt}</option>`).join('')}
-                        </select>
-                    </td>
+                    <td class="p-3 font-medium">${Number(l.volume || 0).toLocaleString()} m³/day</td>
+                    <td class="p-3 font-bold text-slate-800">R${Number(l.value || 0).toLocaleString()}</td>
+                    <td class="p-3 font-bold ${l.score >= 80 ? 'text-amber-600' : 'text-slate-600'}">${l.score || 65}/100</td>
+                    <td class="p-3 text-xs text-slate-700 max-w-[220px]">${escapeHtml(issueText)}</td>
                     <td class="p-3">
                         <select onchange="updateStage('${key}', this.value)" class="text-xs border border-slate-300 rounded p-1.5 bg-white font-medium">
                             <option value="New" ${stageVal === 'New' ? 'selected' : ''}>New</option>
@@ -958,9 +1144,12 @@
                             <option value="Completed" ${proc === 'Completed' ? 'selected' : ''}>Completed</option>
                         </select>
                     </td>
-                    <td class="p-3 text-right">
+                    <td class="p-3 text-right whitespace-nowrap">
                         <div class="flex items-center justify-end gap-2">
-                            <button onclick="openEditModal('${key}')" class="text-sky-600 hover:text-sky-800 text-xs font-semibold">Edit</button>
+                            <button onclick="openNotesDrawer('${key}')" class="bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-2.5 py-1 rounded-md text-xs font-semibold">
+                                Notes (${noteCount})
+                            </button>
+                            <button onclick="openEditModal('${key}')" class="text-slate-700 hover:text-sky-700 text-xs font-semibold">Edit</button>
                             <button onclick="deleteLead('${key}')" class="text-red-500 hover:text-red-700 text-xs font-semibold">Delete</button>
                         </div>
                     </td>
@@ -1041,15 +1230,17 @@
                 id: Date.now(),
                 company,
                 contact,
-                email: email || 'info@' + company.toLowerCase().replace(/[^a-z]/g, '') + '.co.za',
-                phone: phone || '+27 11 ' + Math.floor(1000000 + Math.random() * 9000000),
+                email: email || '',
+                phone: phone || '',
                 category,
                 volume,
                 urgency: '1-3 Months',
                 qualification: 'Meeting set',
                 processStatus: 'In process',
                 issue,
-                notes: 'Manually added lead',
+                primaryIssue: issue,
+                notes: '',
+                notesHistory: [],
                 value: volume * 12000,
                 score: 85,
                 stage
@@ -1135,11 +1326,6 @@
             if (lead && lead.firebaseKey) update(ref(db, `leads/${lead.firebaseKey}`), { processStatus: newStatus });
         };
 
-        window.updateIssue = function(key, newIssue) {
-            const lead = leads.find(l => l.firebaseKey === key || l.id == key);
-            if (lead && lead.firebaseKey) update(ref(db, `leads/${lead.firebaseKey}`), { issue: newIssue });
-        };
-
         window.deleteLead = function(key) {
             const lead = leads.find(l => l.firebaseKey === key || l.id == key);
             if (lead && lead.firebaseKey && confirm("Delete this lead?")) remove(ref(db, `leads/${lead.firebaseKey}`));
@@ -1175,15 +1361,17 @@
                 id: Date.now() + idx,
                 company: item.company,
                 contact: item.contact,
-                email: "info@" + item.company.toLowerCase().replace(/[^a-z]/g, "") + ".co.za",
-                phone: "+27 11 " + Math.floor(1000000 + Math.random() * 9000000),
+                email: "",
+                phone: "",
                 category: item.cat,
                 volume: item.vol,
                 urgency: "1-3 Months",
                 qualification: "Meeting set",
                 processStatus: "In process",
                 issue: item.issue,
-                notes: "Scraped via Prospector Engine",
+                primaryIssue: item.issue,
+                notes: "",
+                notesHistory: [],
                 value: item.vol * 12000,
                 score: 90,
                 stage: 'Initial Contact'
@@ -1213,7 +1401,10 @@
 
         window.exportToCSV = function() {
             let csv = 'Company,Contact,Phone,Category,Volume,Value,Stage,Qualification,Status,Primary Issue\n';
-            leads.forEach(l => csv += `"${l.company}","${l.contact}","${l.phone}","${l.category}",${l.volume},${l.value},"${l.stage || 'New'}","${l.qualification || 'New lead'}","${l.processStatus || 'In process'}","${l.issue || ''}"\n`);
+            leads.forEach(l => {
+                const issueVal = l.issue || l.primaryIssue || '';
+                csv += `"${l.company}","${l.contact}","${l.phone}","${l.category}",${l.volume},${l.value},"${l.stage || 'New'}","${l.qualification || 'New lead'}","${l.processStatus || 'In process'}","${issueVal}"\n`;
+            });
             const blob = new Blob([csv], { type: 'text/csv' });
             const a = document.createElement('a');
             a.href = window.URL.createObjectURL(blob);
@@ -1250,9 +1441,9 @@
 
         function updateDashboardMetrics() {
             const totalLeads = leads.length;
-            const totalValue = leads.reduce((acc, l) => acc + (l.value || 0), 0);
-            const hotLeads = leads.filter(l => l.score >= 80).length;
-            const totalVol = leads.reduce((acc, l) => acc + (l.volume || 0), 0);
+            const totalValue = leads.reduce((acc, l) => acc + (Number(l.value) || 0), 0);
+            const hotLeads = leads.filter(l => (l.score || 0) >= 80).length;
+            const totalVol = leads.reduce((acc, l) => acc + (Number(l.volume) || 0), 0);
 
             if (document.getElementById('dash-total-leads')) document.getElementById('dash-total-leads').innerText = totalLeads;
             if (document.getElementById('dash-total-val')) document.getElementById('dash-total-val').innerText = `R${totalValue.toLocaleString()}`;
@@ -1271,7 +1462,7 @@
 
             if (pipelineChart) {
                 const stages = ['New', 'Initial Contact', 'Send CP - Set meeting', 'Qualified Lead', 'Proposal Sent', 'Closed Won'];
-                pipelineChart.data.datasets[0].data = stages.map(st => leads.filter(l => (l.stage || 'New') === st).reduce((acc, l) => acc + (l.value || 0), 0));
+                pipelineChart.data.datasets[0].data = stages.map(st => leads.filter(l => (l.stage || 'New') === st).reduce((acc, l) => acc + (Number(l.value) || 0), 0));
                 pipelineChart.update();
             }
         }
