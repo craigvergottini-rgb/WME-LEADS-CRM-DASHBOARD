@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,16 +57,17 @@
                 <h3 id="notes-drawer-company" class="text-base font-bold text-white mt-0.5">Company Name</h3>
                 <p id="notes-drawer-contact" class="text-xs text-slate-300">Contact • Phone</p>
             </div>
-            <button onclick="closeNotesDrawer()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">
+            <button type="button" onclick="closeNotesDrawer()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
         </div>
 
+        <!-- Note entry form with Interaction Type, Next Follow-Up, and Note Added By -->
         <form onsubmit="saveClientNote(event)" class="p-4 bg-slate-50 border-b border-slate-200 space-y-3">
             <input type="hidden" id="notes-lead-key">
-            <div class="grid grid-cols-2 gap-2">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <div>
-                    <label class="block text-[11px] font-semibold text-slate-700 mb-1">Interaction Type</label>
+                    <label for="note-type" class="block text-[11px] font-semibold text-slate-700 mb-1">Interaction Type</label>
                     <select id="note-type" class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-white">
                         <option value="Meeting">Meeting</option>
                         <option value="Call">Call</option>
@@ -74,16 +76,21 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block text-[11px] font-semibold text-slate-700 mb-1">Next Follow-Up (Optional)</label>
+                    <label for="note-followup" class="block text-[11px] font-semibold text-slate-700 mb-1">Next Follow-Up</label>
                     <input type="date" id="note-followup" class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-white">
+                </div>
+                <div>
+                    <label for="note-added-by" class="block text-[11px] font-semibold text-slate-700 mb-1">Note Added By</label>
+                    <input type="text" id="note-added-by" class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-white" placeholder="Name or email">
                 </div>
             </div>
             <div>
-                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Meeting / Contact Note *</label>
+                <label for="note-text" class="block text-[11px] font-semibold text-slate-700 mb-1">Meeting / Contact Note *</label>
                 <textarea id="note-text" rows="3" required class="w-full text-xs border border-slate-300 rounded-lg p-2.5 bg-white" placeholder="Capture key takeaways, flow rates, decision-makers, or next steps while in the meeting or right after..."></textarea>
             </div>
-            <div class="flex justify-end">
-                <button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold py-2 px-4 rounded-lg flex items-center gap-1.5 shadow-sm transition">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] text-slate-500">Date & time added automatically on save</span>
+                <button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold py-2 px-4 rounded-lg flex items-center gap-1.5 shadow-sm transition shrink-0">
                     <i data-lucide="plus-circle" class="w-4 h-4"></i> Save Note
                 </button>
             </div>
@@ -99,7 +106,7 @@
                 <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
                     <i data-lucide="user-cog" class="w-5 h-5 text-sky-600"></i> Edit Contact Info
                 </h3>
-                <button onclick="closeEditModal()" class="text-slate-400 hover:text-slate-600">
+                <button type="button" onclick="closeEditModal()" class="text-slate-400 hover:text-slate-600">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -176,7 +183,7 @@
                 <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
                     <i data-lucide="user-plus" class="w-5 h-5 text-sky-600"></i> Add New Lead Manually
                 </h3>
-                <button onclick="closeManualAddModal()" class="text-slate-400 hover:text-slate-600">
+                <button type="button" onclick="closeManualAddModal()" class="text-slate-400 hover:text-slate-600">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -248,7 +255,7 @@
                 <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
                     <i data-lucide="book-plus" class="w-5 h-5 text-sky-600"></i> Add Knowledge Base Entry
                 </h3>
-                <button onclick="closeKbModal()" class="text-slate-400 hover:text-slate-600">
+                <button type="button" onclick="closeKbModal()" class="text-slate-400 hover:text-slate-600">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -328,7 +335,7 @@
                 <span class="bg-sky-900/80 text-sky-300 border border-sky-700 px-3 py-1 rounded-full flex items-center gap-1">
                     <i data-lucide="waves" class="w-3.5 h-3.5"></i> Ground / Surface Water
                 </span>
-                <button onclick="handleLogout()" class="bg-slate-800 hover:bg-rose-900/60 text-slate-300 hover:text-rose-200 border border-slate-700 px-3 py-1 rounded-full flex items-center gap-1 transition">
+                <button type="button" onclick="handleLogout()" class="bg-slate-800 hover:bg-rose-900/60 text-slate-300 hover:text-rose-200 border border-slate-700 px-3 py-1 rounded-full flex items-center gap-1 transition">
                     <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Sign Out
                 </button>
             </div>
@@ -338,22 +345,22 @@
     <!-- Navigation Tabs -->
     <div class="bg-white border-b border-slate-200 shadow-sm sticky top-[69px] z-40">
         <div class="max-w-7xl mx-auto px-4 flex overflow-x-auto space-x-8 text-sm text-slate-600">
-            <button onclick="switchTab('dashboard')" id="tab-dashboard" class="py-4 px-2 active-tab flex items-center gap-2 whitespace-nowrap">
+            <button type="button" onclick="switchTab('dashboard')" id="tab-dashboard" class="py-4 px-2 active-tab flex items-center gap-2 whitespace-nowrap">
                 <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Executive Dashboard
             </button>
-            <button onclick="switchTab('generator')" id="tab-generator" class="py-4 px-2 flex items-center gap-2 whitespace-nowrap">
+            <button type="button" onclick="switchTab('generator')" id="tab-generator" class="py-4 px-2 flex items-center gap-2 whitespace-nowrap">
                 <i data-lucide="radar" class="w-4 h-4"></i> WME Lead Prospector
             </button>
-            <button onclick="switchTab('add-lead')" id="tab-add-lead" class="py-4 px-2 flex items-center gap-2 whitespace-nowrap">
+            <button type="button" onclick="switchTab('add-lead')" id="tab-add-lead" class="py-4 px-2 flex items-center gap-2 whitespace-nowrap">
                 <i data-lucide="user-plus" class="w-4 h-4"></i> Lead Intake
             </button>
-            <button onclick="switchTab('leads-list')" id="tab-leads-list" class="py-4 px-2 flex items-center gap-2 whitespace-nowrap">
+            <button type="button" onclick="switchTab('leads-list')" id="tab-leads-list" class="py-4 px-2 flex items-center gap-2 whitespace-nowrap">
                 <i data-lucide="list-checks" class="w-4 h-4"></i> Pipeline Manager (<span id="lead-count-badge">0</span>)
             </button>
-            <button onclick="switchTab('roi-calc')" id="tab-roi-calc" class="py-4 px-2 flex items-center gap-2 whitespace-nowrap">
+            <button type="button" onclick="switchTab('roi-calc')" id="tab-roi-calc" class="py-4 px-2 flex items-center gap-2 whitespace-nowrap">
                 <i data-lucide="calculator" class="w-4 h-4"></i> Treatment ROI Estimator
             </button>
-            <button onclick="switchTab('knowledge')" id="tab-knowledge" class="py-4 px-2 flex items-center gap-2 whitespace-nowrap">
+            <button type="button" onclick="switchTab('knowledge')" id="tab-knowledge" class="py-4 px-2 flex items-center gap-2 whitespace-nowrap">
                 <i data-lucide="book-open" class="w-4 h-4"></i> Knowledge Base
             </button>
         </div>
@@ -453,7 +460,7 @@
                         </select>
                     </div>
                     <div class="flex items-end">
-                        <button onclick="runLeadGenerator()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-medium text-sm py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 transition">
+                        <button type="button" onclick="runLeadGenerator()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-medium text-sm py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 transition">
                             <i data-lucide="sparkles" class="w-4 h-4"></i> Generate Leads
                         </button>
                     </div>
@@ -464,7 +471,7 @@
                         <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
                             <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> New SA Prospect Matches Discovered
                         </h3>
-                        <button onclick="addAllGeneratedLeads()" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-1.5 px-3 rounded-md flex items-center gap-1">
+                        <button type="button" onclick="addAllGeneratedLeads()" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-1.5 px-3 rounded-md flex items-center gap-1">
                             <i data-lucide="plus" class="w-3.5 h-3.5"></i> Import All into Pipeline
                         </button>
                     </div>
@@ -580,10 +587,10 @@
                         </select>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="openManualAddModal()" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-medium py-2 px-3 rounded-lg flex items-center gap-1 shadow-sm">
+                        <button type="button" onclick="openManualAddModal()" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-medium py-2 px-3 rounded-lg flex items-center gap-1 shadow-sm">
                             <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Manual Lead
                         </button>
-                        <button onclick="exportToCSV()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium py-2 px-4 rounded-lg flex items-center gap-2">
+                        <button type="button" onclick="exportToCSV()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium py-2 px-4 rounded-lg flex items-center gap-2">
                             <i data-lucide="download" class="w-4 h-4"></i> Export to CSV
                         </button>
                     </div>
@@ -673,7 +680,7 @@
                             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
                             <input type="text" id="kb-search" onkeyup="filterKB()" placeholder="Search Balwin, chrome..." class="pl-9 text-sm border border-slate-300 rounded-lg p-2 w-full">
                         </div>
-                        <button onclick="openKbModal()" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-medium py-2 px-3 rounded-lg flex items-center gap-1 whitespace-nowrap shadow-sm">
+                        <button type="button" onclick="openKbModal()" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-medium py-2 px-3 rounded-lg flex items-center gap-1 whitespace-nowrap shadow-sm">
                             <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Account Entry
                         </button>
                     </div>
@@ -681,13 +688,13 @@
 
                 <!-- Category Filter Pills -->
                 <div class="flex flex-wrap gap-2 mb-6 text-xs">
-                    <button onclick="filterKBCategory('All')" class="kb-pill bg-sky-600 text-white px-3 py-1.5 rounded-full font-medium">All Topics</button>
-                    <button onclick="filterKBCategory('Balwin')" class="kb-pill bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full hover:bg-slate-200">Balwin & Developers</button>
-                    <button onclick="filterKBCategory('Chrome')" class="kb-pill bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full hover:bg-slate-200">Chrome Washplants</button>
-                    <button onclick="filterKBCategory('Greywater')" class="kb-pill bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full hover:bg-slate-200">Greywater (Commercial)</button>
-                    <button onclick="filterKBCategory('SurfaceWater')" class="kb-pill bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full hover:bg-slate-200">Ground / Surface Water</button>
-                    <button onclick="filterKBCategory('Hospitals')" class="kb-pill bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full hover:bg-slate-200">Hospitals</button>
-                    <button onclick="filterKBCategory('JobTitles')" class="kb-pill bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full hover:bg-slate-200">Decision-Makers</button>
+                    <button type="button" onclick="filterKBCategory('All')" class="kb-pill bg-sky-600 text-white px-3 py-1.5 rounded-full font-medium">All Topics</button>
+                    <button type="button" onclick="filterKBCategory('Balwin')" class="kb-pill bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full hover:bg-slate-200">Balwin & Developers</button>
+                    <button type="button" onclick="filterKBCategory('Chrome')" class="kb-pill bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full hover:bg-slate-200">Chrome Washplants</button>
+                    <button type="button" onclick="filterKBCategory('Greywater')" class="kb-pill bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full hover:bg-slate-200">Greywater (Commercial)</button>
+                    <button type="button" onclick="filterKBCategory('SurfaceWater')" class="kb-pill bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full hover:bg-slate-200">Ground / Surface Water</button>
+                    <button type="button" onclick="filterKBCategory('Hospitals')" class="kb-pill bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full hover:bg-slate-200">Hospitals</button>
+                    <button type="button" onclick="filterKBCategory('JobTitles')" class="kb-pill bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full hover:bg-slate-200">Decision-Makers</button>
                 </div>
 
                 <!-- Knowledge Base Cards Grid -->
@@ -918,6 +925,7 @@
             }
         });
 
+        // Opens the slide-over Client Notes Drawer and pre-fills "Note Added By" with signed-in user's email
         window.openNotesDrawer = function(key) {
             const lead = leads.find(l => (l.firebaseKey === key || l.id == key));
             if (!lead) return;
@@ -925,8 +933,10 @@
             document.getElementById('notes-lead-key').value = activeNotesLeadKey;
             document.getElementById('notes-drawer-company').innerText = lead.company || 'Unnamed Lead';
             document.getElementById('notes-drawer-contact').innerText = `${lead.contact || 'No contact'} • ${lead.phone || 'No phone'}`;
-            document.getElementById('note-text').value = '';
+            document.getElementById('note-type').value = 'Meeting';
             document.getElementById('note-followup').value = '';
+            document.getElementById('note-added-by').value = auth.currentUser?.email || '';
+            document.getElementById('note-text').value = '';
             renderNotesDrawerContent(activeNotesLeadKey);
 
             document.getElementById('notes-drawer-backdrop').classList.remove('hidden');
@@ -962,51 +972,64 @@
                 return;
             }
 
-            const notesHtml = notes.map(n => `
+            const notesHtml = notes.map(n => {
+                const addedBy = n.addedBy || n.author || auth.currentUser?.email || 'CRM User';
+                const dateLabel = n.createdAtLabel || (n.timestamp ? new Date(n.timestamp).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }) : '');
+                return `
                 <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
                     <div class="flex items-center justify-between gap-2">
                         <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-sky-800">${escapeHtml(n.type || 'Meeting')}</span>
                         <div class="flex items-center gap-2">
-                            <span class="text-[11px] text-slate-500">${escapeHtml(n.createdAtLabel || '')}</span>
-                            <button onclick="deleteClientNote('${lead.firebaseKey}', '${n.noteId}')" class="text-slate-400 hover:text-rose-600" title="Delete note">
+                            <span class="text-[11px] text-slate-500">${escapeHtml(dateLabel)}</span>
+                            <button type="button" onclick="deleteClientNote('${lead.firebaseKey}', '${n.noteId}')" class="text-slate-400 hover:text-rose-600" title="Delete note">
                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                             </button>
                         </div>
                     </div>
                     <p class="text-xs text-slate-800 whitespace-pre-wrap leading-relaxed">${escapeHtml(n.text || '')}</p>
-                    ${n.followUpDate ? `<div class="text-[11px] text-amber-700 font-medium pt-0.5">Follow-up: ${escapeHtml(n.followUpDate)}</div>` : ''}
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200/70 text-[11px] text-slate-600">
+                        <span><strong>Note Added By:</strong> ${escapeHtml(addedBy)}</span>
+                        ${n.followUpDate ? `<span class="text-amber-700 font-medium">Next Follow-Up: ${escapeHtml(n.followUpDate)}</span>` : ''}
+                    </div>
                 </div>
-            `).join('');
+            `;
+            }).join('');
 
             container.innerHTML = legacyNote + notesHtml;
             lucide.createIcons();
         }
 
+        // Saves a new note with automatic timestamp & formatted date/time plus "Note Added By"
         window.saveClientNote = function(e) {
             e.preventDefault();
             const key = document.getElementById('notes-lead-key').value;
             const text = document.getElementById('note-text').value.trim();
             const type = document.getElementById('note-type').value;
             const followUpDate = document.getElementById('note-followup').value;
+            const addedByInput = document.getElementById('note-added-by').value.trim();
             if (!text) return;
 
             const lead = leads.find(l => (l.firebaseKey === key || String(l.id) === String(key)));
             if (!lead || !lead.firebaseKey) return;
 
             const now = new Date();
+            const addedBy = addedByInput || auth.currentUser?.email || 'CRM User';
             const entry = {
                 type,
                 text,
                 followUpDate,
+                addedBy,
+                author: auth.currentUser?.email || addedBy,
                 timestamp: now.getTime(),
-                createdAtLabel: now.toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }),
-                author: auth.currentUser?.email || 'CRM User'
+                createdAt: now.toISOString(),
+                createdAtLabel: now.toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' })
             };
 
             const historyRef = push(ref(db, `leads/${lead.firebaseKey}/notesHistory`));
             set(historyRef, entry).then(() => {
                 document.getElementById('note-text').value = '';
                 document.getElementById('note-followup').value = '';
+                document.getElementById('note-added-by').value = auth.currentUser?.email || addedBy;
                 renderNotesDrawerContent(lead.firebaseKey);
             });
         };
@@ -1146,11 +1169,11 @@
                     </td>
                     <td class="p-3 text-right whitespace-nowrap">
                         <div class="flex items-center justify-end gap-2">
-                            <button onclick="openNotesDrawer('${key}')" class="bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-2.5 py-1 rounded-md text-xs font-semibold">
+                            <button type="button" onclick="openNotesDrawer('${key}')" class="bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-2.5 py-1 rounded-md text-xs font-semibold">
                                 Notes (${noteCount})
                             </button>
-                            <button onclick="openEditModal('${key}')" class="text-slate-700 hover:text-sky-700 text-xs font-semibold">Edit</button>
-                            <button onclick="deleteLead('${key}')" class="text-red-500 hover:text-red-700 text-xs font-semibold">Delete</button>
+                            <button type="button" onclick="openEditModal('${key}')" class="text-slate-700 hover:text-sky-700 text-xs font-semibold">Edit</button>
+                            <button type="button" onclick="deleteLead('${key}')" class="text-red-500 hover:text-red-700 text-xs font-semibold">Delete</button>
                         </div>
                     </td>
                 </tr>
@@ -1298,7 +1321,7 @@
                 card.innerHTML = `
                     <div class="flex justify-between items-start">
                         <h3 class="font-bold text-sky-900 text-sm">${escapeHtml(kb.company)}</h3>
-                        <button onclick="deleteKbEntry('${kb.firebaseKey}')" class="text-slate-400 hover:text-red-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        <button type="button" onclick="deleteKbEntry('${kb.firebaseKey}')" class="text-slate-400 hover:text-red-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                     </div>
                     <div class="text-xs space-y-1 text-slate-800">
                         <p><strong>Scale & Footprint:</strong> ${escapeHtml(kb.metrics || 'N/A')}</p>
@@ -1349,7 +1372,7 @@
                         <div class="font-bold text-slate-800 text-sm">${g.company}</div>
                         <div class="text-xs text-slate-500">${g.cat} • ${g.vol} m³/day</div>
                     </div>
-                    <button onclick="importSingleLead(${idx})" class="bg-sky-600 text-white text-xs px-3 py-1.5 rounded hover:bg-sky-700">Import</button>
+                    <button type="button" onclick="importSingleLead(${idx})" class="bg-sky-600 text-white text-xs px-3 py-1.5 rounded hover:bg-sky-700">Import</button>
                 </div>
             `).join('');
             document.getElementById('generator-results-container').classList.remove('hidden');
@@ -1504,3 +1527,4 @@
     </script>
 </body>
 </html>
+```
